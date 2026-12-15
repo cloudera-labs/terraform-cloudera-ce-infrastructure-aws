@@ -20,6 +20,11 @@ The [examples](./examples) directory has example of using this module:
 
 The sample `terraform.tfvars.sample` describes the required inputs for the example.
 
+Set `create_acme_security_group = false` to skip the ACME HTTP-01 security group
+and its public TCP port 80 ingress rule. The default is `true`, preserving existing
+behavior. The `acme_tls_security_group` output is the security group object when
+enabled and `null` when disabled; callers must omit its attachment when disabled.
+
 ## Requirements
 
 | Name | Version |
@@ -64,6 +69,7 @@ No modules.
 |------|-------------|------|---------|:--------:|
 | <a name="input_prefix"></a> [prefix](#input\_prefix) | Deployment prefix for all cloud-provider assets | `string` | n/a | yes |
 | <a name="input_vpc_id"></a> [vpc\_id](#input\_vpc\_id) | VPC ID | `string` | n/a | yes |
+| <a name="input_create_acme_security_group"></a> [create\_acme\_security\_group](#input\_create\_acme\_security\_group) | Create the ACME HTTP-01 security group and ingress rule for public certificate validation | `bool` | `true` | no |
 | <a name="input_nat_gateway_name"></a> [nat\_gateway\_name](#input\_nat\_gateway\_name) | NAT gateway name | `string` | `""` | no |
 | <a name="input_private_route_table_name"></a> [private\_route\_table\_name](#input\_private\_route\_table\_name) | Private Route Table name prefix | `string` | `""` | no |
 | <a name="input_private_subnet_name"></a> [private\_subnet\_name](#input\_private\_subnet\_name) | Private Subnet name prefix | `string` | `""` | no |
@@ -78,7 +84,7 @@ No modules.
 
 | Name | Description |
 |------|-------------|
-| <a name="output_acme_tls_security_group"></a> [acme\_tls\_security\_group](#output\_acme\_tls\_security\_group) | ACME Directory traffic Security Group |
+| <a name="output_acme_tls_security_group"></a> [acme\_tls\_security\_group](#output\_acme\_tls\_security\_group) | ACME Directory traffic Security Group, or null when disabled |
 | <a name="output_availability_zones"></a> [availability\_zones](#output\_availability\_zones) | AWS Availability Zones |
 | <a name="output_intra_cluster_security_group"></a> [intra\_cluster\_security\_group](#output\_intra\_cluster\_security\_group) | Intra-cluster traffic Security Group |
 | <a name="output_private_subnets"></a> [private\_subnets](#output\_private\_subnets) | Cluster private subnets |

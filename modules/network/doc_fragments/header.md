@@ -18,3 +18,8 @@ The [examples](./examples) directory has example of using this module:
 * `ex01-minimal_inputs` demonstrates how this module can be used to create the a network infrastructure on AWS.
 
 The sample `terraform.tfvars.sample` describes the required inputs for the example.
+
+Set `create_acme_security_group = false` to skip the ACME HTTP-01 security group
+and its public TCP port 80 ingress rule. The default is `true`, preserving existing
+behavior. The `acme_tls_security_group` output is the security group object when
+enabled and `null` when disabled; callers must omit its attachment when disabled.
