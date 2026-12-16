@@ -33,6 +33,6 @@ output "intra_cluster_security_group" {
 }
 
 output "acme_tls_security_group" {
-  value       = aws_security_group.acme_tls
-  description = "ACME Directory traffic Security Group"
+  value       = var.create_acme_security_group ? aws_security_group.acme_tls[0] : null
+  description = "ACME Directory traffic Security Group, or null when disabled"
 }

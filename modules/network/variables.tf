@@ -87,6 +87,12 @@ variable "private_route_table_name" {
 }
 
 # Security Groups
+variable "create_acme_security_group" {
+  type        = bool
+  description = "Create the ACME HTTP-01 security group and ingress rule for public certificate validation"
+  default     = true
+}
+
 variable "security_group_intra_name" {
   type        = string
   description = "Security Group for intra-cluster communication"

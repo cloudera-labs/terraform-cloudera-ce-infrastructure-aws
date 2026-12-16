@@ -175,6 +175,8 @@ resource "aws_vpc_security_group_egress_rule" "pvc_base" {
 
 # ACME Directory Challenge
 resource "aws_security_group" "acme_tls" {
+  count = var.create_acme_security_group ? 1 : 0
+
   vpc_id      = data.aws_vpc.pvc_base.id
   name        = local.sg_acme_name
   description = "ACME Directory challenge traffic [${var.prefix}]"
@@ -182,7 +184,9 @@ resource "aws_security_group" "acme_tls" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "acme_tls" {
-  security_group_id = aws_security_group.acme_tls.id
+  count = var.create_acme_security_group ? 1 : 0
+
+  security_group_id = aws_security_group.acme_tls[0].id
   description       = "ACME http-01 challenge"
   cidr_ipv4         = "0.0.0.0/0"
   from_port         = 80
